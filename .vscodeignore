@@ -1,4 +1,4 @@
-﻿# Exclude files not needed in the published extension
+# Exclude files not needed in the published extension
 icon.jpg
 install.js
 *.vsix
@@ -10,3 +10,5 @@ test/**
 
 .codex/**
 .gitignore
+*.bak
+CLAUDE.md

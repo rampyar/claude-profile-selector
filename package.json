@@ -2,7 +2,7 @@
 	"name": "claude-profile-selector",
 	"displayName": "Claude Code Model Selector (OmniRoute)",
 	"description": "Switch Claude Code models live from OmniRoute via the VS Code status bar",
-	"version": "5.2.0",
+	"version": "5.3.0",
 	"publisher": "ramPyare",
 	"icon": "icon.png",
 	"license": "MIT",

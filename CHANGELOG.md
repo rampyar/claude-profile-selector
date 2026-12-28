@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.3.0]
+- Maintainability refactor (no behavior change): split the monolithic `extension.js` into focused modules under `lib/` (`config`, `auth`, `http`, `catalog`, `settings`, `ui/popup`, `ui/status`) while keeping the same commands, proxy, and `_internal` test exports.
+
+## [5.2.1]
+- Filtered out GitHub Copilot's internal utility/search agents (`copilot-search-*`, `exec-agent-*`, `trajectory-compaction`) from the model picker so they aren't selected as coding models.
+
 ## [5.2.0]
 - Added live mid-request controls:
   - `Ctrl+Alt+X` (`Cmd+Alt+X`) / `Claude: Cancel Active Request` immediately aborts hung or unwanted in-flight proxy requests (HTTP `499`, no replay).

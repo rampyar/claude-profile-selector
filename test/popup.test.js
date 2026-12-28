@@ -147,4 +147,8 @@ test('status bar opens a single paged popup, preserves search, and applies a dis
   assert.match(tip.value, /127\.0\.0\.1:20130 → localhost:20128/);
   assert.doesNotMatch(tip.value, /a{32}/);
   assert.match(tip.value, /command:claudeProfileSelector\.showUsage/);
+  assert.equal(extension._internal.isCompatibleTextModel({ id: 'github/copilot-search-a' }), false);
+  assert.equal(extension._internal.isCompatibleTextModel({ id: 'github/exec-agent-b' }), false);
+  assert.equal(extension._internal.isCompatibleTextModel({ id: 'github/trajectory-compaction' }), false);
+  assert.equal(extension._internal.isCompatibleTextModel({ id: 'github/gpt-4.1' }), true);
 });

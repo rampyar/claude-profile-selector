@@ -82,6 +82,7 @@ if (!installed) {
     const dest = path.join(extDir, EXT_NAME);
     if (!fs.existsSync(dest)) fs.mkdirSync(dest, { recursive: true });
     fs.cpSync(path.join(EXT_DIR, 'media'), path.join(dest, 'media'), { recursive: true });
+    fs.cpSync(path.join(EXT_DIR, 'lib'), path.join(dest, 'lib'), { recursive: true });
     for (const file of ['package.json', 'extension.js', 'proxy.js', 'usage.js', 'insights.js', 'icon.png', 'LICENSE']) {
       const src = path.join(EXT_DIR, file);
       if (fs.existsSync(src)) fs.copyFileSync(src, path.join(dest, file));
