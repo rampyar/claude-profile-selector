@@ -46,6 +46,7 @@ console.log(`✅ Packaged: ${VSIX_FILE}`);
 
 // Step 3: Install into known VS Code / Antigravity IDE instances
 const editors = [
+  { name: 'Antigravity IDE', cmd: 'antigravity-ide' },
   { name: 'Antigravity IDE', cmd: 'agide' },
   { name: 'VS Code', cmd: 'code' },
   { name: 'VS Code Insiders', cmd: 'code-insiders' },
@@ -80,8 +81,11 @@ if (!installed) {
   for (const extDir of candidateDirs) {
     const dest = path.join(extDir, EXT_NAME);
     if (!fs.existsSync(dest)) fs.mkdirSync(dest, { recursive: true });
-    fs.copyFileSync(path.join(EXT_DIR, 'package.json'), path.join(dest, 'package.json'));
-    fs.copyFileSync(path.join(EXT_DIR, 'extension.js'), path.join(dest, 'extension.js'));
+    fs.cpSync(path.join(EXT_DIR, 'media'), path.join(dest, 'media'), { recursive: true });
+    for (const file of ['package.json', 'extension.js', 'proxy.js', 'usage.js', 'insights.js', 'icon.png', 'LICENSE']) {
+      const src = path.join(EXT_DIR, file);
+      if (fs.existsSync(src)) fs.copyFileSync(src, path.join(dest, file));
+    }
     console.log(`✅ Copied to: ${dest}`);
     installed = true;
   }
@@ -89,8 +93,8 @@ if (!installed) {
 
 if (installed) {
   console.log('\n🎉 Done! Reload VS Code / Antigravity IDE to activate the extension.');
-  console.log('   Look for the 🤖 robot icon in the bottom status bar.');
-  console.log('   Or run command: "Claude: Select Profile"');
+  console.log('   Click the model name in the status bar.');
+  console.log('   Or run command: "Claude: Select Model (OmniRoute)"');
 } else {
   console.log('\n⚠️  Please manually install the .vsix:');
   console.log(`   agide --install-extension "${VSIX_FILE}"`);

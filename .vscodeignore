@@ -5,3 +5,8 @@ install.js
 workspace.code-workspace
 .vscode/**
 node_modules/**
+.claude/**
+test/**
+
+.codex/**
+.gitignore

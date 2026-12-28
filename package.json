@@ -1,49 +1,206 @@
 {
-  "name": "claude-profile-selector",
-  "displayName": "Claude Code Model Selector (OmniRoute)",
-  "description": "Switch Claude Code models live from OmniRoute via the VS Code status bar",
-  "version": "4.0.0",
-  "publisher": "ramPyare",
-  "icon": "icon.png",
-  "license": "MIT",
-  "keywords": ["claude", "claude code", "omniroute", "ai", "model selector", "anthropic"],
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/rampyar/claude-profile-selector"
-  },
-  "engines": {
-    "vscode": "^1.80.0"
-  },
-  "categories": ["AI", "Other"],
-  "activationEvents": ["onStartupFinished"],
-  "main": "./extension.js",
-  "contributes": {
-    "commands": [
-      {
-        "command": "claudeProfileSelector.selectProfile",
-        "title": "Claude: Select Model (OmniRoute)",
-        "icon": "$(settings-gear)"
-      },
-      {
-        "command": "claudeProfileSelector.refreshModels",
-        "title": "Claude: Refresh Model List",
-        "icon": "$(refresh)"
-      },
-      {
-        "command": "claudeProfileSelector.showCurrentProfile",
-        "title": "Claude: Show Current Model"
-      }
-    ],
-    "menus": {
-      "commandPalette": [
-        { "command": "claudeProfileSelector.selectProfile" },
-        { "command": "claudeProfileSelector.refreshModels" },
-        { "command": "claudeProfileSelector.showCurrentProfile" }
-      ]
-    }
-  },
-  "scripts": {
-    "install-ext": "node install.js"
-  },
-  "devDependencies": {}
+	"name": "claude-profile-selector",
+	"displayName": "Claude Code Model Selector (OmniRoute)",
+	"description": "Switch Claude Code models live from OmniRoute via the VS Code status bar",
+	"version": "5.2.0",
+	"publisher": "ramPyare",
+	"icon": "icon.png",
+	"license": "MIT",
+	"keywords": [
+		"claude",
+		"claude code",
+		"omniroute",
+		"ai",
+		"model selector",
+		"anthropic"
+	],
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/rampyar/claude-profile-selector"
+	},
+	"engines": {
+		"vscode": "^1.80.0"
+	},
+	"categories": [
+		"AI",
+		"Other"
+	],
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"main": "./extension.js",
+	"contributes": {
+		"keybindings": [
+			{
+				"command": "claudeProfileSelector.selectProfile",
+				"key": "ctrl+alt+m",
+				"mac": "cmd+alt+m"
+			},
+			{
+				"command": "claudeProfileSelector.showConnection",
+				"key": "ctrl+alt+o",
+				"mac": "cmd+alt+o"
+			},
+			{
+				"command": "claudeProfileSelector.showHealth",
+				"key": "ctrl+alt+h",
+				"mac": "cmd+alt+h"
+			},
+			{
+				"command": "claudeProfileSelector.showUsage",
+				"key": "ctrl+alt+u",
+				"mac": "cmd+alt+u"
+			},
+			{
+				"command": "claudeProfileSelector.showHistory",
+				"key": "ctrl+alt+y",
+				"mac": "cmd+alt+y"
+			},
+			{
+				"command": "claudeProfileSelector.cancelRequest",
+				"key": "ctrl+alt+x",
+				"mac": "cmd+alt+x"
+			}
+		],
+		"commands": [
+			{
+				"command": "claudeProfileSelector.startGateway",
+				"title": "Claude: Start OmniRoute",
+				"icon": "$(play)"
+			},
+			{
+				"command": "claudeProfileSelector.selectProfile",
+				"title": "Claude: Select Model (OmniRoute)",
+				"icon": "$(settings-gear)"
+			},
+			{
+				"command": "claudeProfileSelector.showConnection",
+				"title": "Claude: OmniRoute Connection Status",
+				"icon": "$(radio-tower)"
+			},
+			{
+				"command": "claudeProfileSelector.showHealth",
+				"title": "Claude: Provider Health",
+				"icon": "$(pulse)"
+			},
+			{
+				"command": "claudeProfileSelector.showUsage",
+				"title": "Claude: Token Usage Overview",
+				"icon": "$(graph)"
+			},
+			{
+				"command": "claudeProfileSelector.showHistory",
+				"title": "Claude: Usage History",
+				"icon": "$(history)"
+			},
+			{
+				"command": "claudeProfileSelector.cancelRequest",
+				"title": "Claude: Cancel Active Request",
+				"icon": "$(debug-stop)"
+			},
+			{
+				"command": "claudeProfileSelector.refreshModels",
+				"title": "Claude: Refresh Model List",
+				"icon": "$(refresh)"
+			},
+			{
+				"command": "claudeProfileSelector.showCurrentProfile",
+				"title": "Claude: Show Current Model"
+			},
+			{
+				"command": "claudeProfileSelector.setApiKey",
+				"title": "Claude: Set OmniRoute API Key",
+				"icon": "$(key)"
+			}
+		],
+		"menus": {
+			"commandPalette": [
+				{
+					"command": "claudeProfileSelector.selectProfile"
+				},
+				{
+					"command": "claudeProfileSelector.showConnection"
+				},
+				{
+					"command": "claudeProfileSelector.showHealth"
+				},
+				{
+					"command": "claudeProfileSelector.showUsage"
+				},
+				{
+					"command": "claudeProfileSelector.showHistory"
+				},
+				{
+					"command": "claudeProfileSelector.cancelRequest"
+				},
+				{
+					"command": "claudeProfileSelector.startGateway"
+				},
+				{
+					"command": "claudeProfileSelector.refreshModels"
+				},
+				{
+					"command": "claudeProfileSelector.showCurrentProfile"
+				},
+				{
+					"command": "claudeProfileSelector.setApiKey"
+				}
+			]
+		},
+		"configuration": {
+			"title": "Claude Code Model Selector (OmniRoute)",
+			"properties": {
+				"claudeProfileSelector.baseUrl": {
+					"type": "string",
+					"default": "http://localhost:20128",
+					"scope": "machine",
+					"description": "Root URL of your OmniRoute server (without trailing /v1)."
+				},
+				"claudeProfileSelector.proxyPort": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 65535,
+					"default": 20130,
+					"description": "Local port where the optional hot-swap proxy (proxy.js) listens."
+				},
+				"claudeProfileSelector.useProxy": {
+					"type": "string",
+					"enum": [
+						"auto",
+						"always",
+						"never"
+					],
+					"default": "auto",
+					"description": "Auto starts a workspace proxy in trusted folders. Never uses direct routing."
+				},
+				"claudeProfileSelector.writeGlobalSettings": {
+					"type": "boolean",
+					"default": true,
+					"description": "Also update the 'model' field in ~/.claude/settings.json when selecting a model."
+				},
+				"claudeProfileSelector.idleTimeoutSeconds": {
+					"type": "integer",
+					"minimum": 10,
+					"maximum": 1800,
+					"default": 90,
+					"description": "Seconds without network activity before the proxy stops a stalled request. Reload the editor after changing."
+				},
+				"claudeProfileSelector.healthCheck": {
+					"type": "boolean",
+					"default": true,
+					"description": "Fetch live model health/cooldown states from OmniRoute's /v1/models/health endpoint when opening the picker."
+				}
+			}
+		}
+	},
+	"scripts": {
+		"test": "node --test",
+		"install-ext": "node install.js"
+	},
+	"devDependencies": {},
+	"__metadata": {
+		"installedTimestamp": 1798465323939,
+		"targetPlatform": "undefined",
+		"size": 218614
+	}
 }
